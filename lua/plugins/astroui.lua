@@ -11,13 +11,24 @@ return {
     -- change colorscheme
     colorscheme = "astrodark",
     -- AstroUI allows you to easily modify highlight groups easily for any and all colorschemes
+    -- NOTE: each entry REPLACES the whole highlight group, so `Normal = { bg = ... }` alone would
+    -- drop the theme's foreground color (that broke `:checkhealth snacks`). The function form runs
+    -- after the colorscheme loads, so we can extend the theme's existing definition instead.
     highlights = {
-      init = { -- this table overrides highlights in all themes
-        Normal = { bg = "#111111" },
-        NormalNC = { bg = "#26282D" },
-      },
+      init = function() -- overrides highlights in all themes
+        local function extend(group, spec)
+          return vim.tbl_extend("force", vim.api.nvim_get_hl(0, { name = group, link = false }), spec)
+        end
+        return {
+          Normal = extend("Normal", { bg = "#111111" }),
+          NormalNC = extend("NormalNC", { bg = "#26282D" }),
+          -- nvim-treesitter-context
+          TreesitterContext = { bg = "#2F3A46" },
+          TreesitterContextLineNumber = extend("LineNr", { bg = "#2F3A46" }),
+          TreesitterContextLineNumberBottom = { underline = true, sp = "Grey" },
+        }
+      end,
       astrodark = { -- a table of overrides/changes when applying the astrotheme theme
-        Normal = { bg = "#111111" },
         -- TODO: There is some kind of nvim bug on linux when italic=true. Then, on linux fg and bg get reversed/inverted
         -- use this to demonstrate an issue interactively
         --  1. open a C file and write a comment line // comment

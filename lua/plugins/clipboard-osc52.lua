@@ -1,32 +1,11 @@
--- ensures that I can copy things inside nvim running inside docker or ssh
--- found at https://github.com/neovim/neovim/discussions/29350#discussioncomment-10299517
-if vim.env.TMUX ~= nil then
-  local copy = { "tmux", "load-buffer", "-w", "-" }
-  local paste = { "bash", "-c", "tmux refresh-client -l && sleep 0.05 && tmux save-buffer -" }
-  vim.g.clipboard = {
-    name = "tmux",
-    copy = {
-      ["+"] = copy,
-      ["*"] = copy,
-    },
-    paste = {
-      ["+"] = paste,
-      ["*"] = paste,
-    },
-    cache_enabled = 0,
-  }
-elseif vim.env.SSH_TTY ~= nil or vim.env.container ~= nil or vim.fn.filereadable("/.dockerenv") == 1 then
-  vim.g.clipboard = {
-    name = "OSC 52",
-    copy = {
-      ["+"] = require("vim.ui.clipboard.osc52").copy "+",
-      ["*"] = require("vim.ui.clipboard.osc52").copy "*",
-    },
-    paste = {
-      ["+"] = require("vim.ui.clipboard.osc52").paste "+",
-      ["*"] = require("vim.ui.clipboard.osc52").paste "*",
-    },
-  }
+-- ensures that I can copy things inside nvim running inside tmux, docker or ssh
+-- originally from https://github.com/neovim/neovim/discussions/29350#discussioncomment-10299517
+-- Neovim 0.10+ ships the same tmux and OSC 52 providers built in, so selecting them by name is enough.
+-- "tmux" = `tmux load-buffer -w -` / `tmux refresh-client -l && sleep 0.05 && tmux save-buffer -`
+if vim.env.TMUX then
+  vim.g.clipboard = "tmux"
+elseif vim.env.SSH_TTY or vim.env.container or vim.fn.filereadable "/.dockerenv" == 1 then
+  vim.g.clipboard = "osc52"
 end
 
 return {}

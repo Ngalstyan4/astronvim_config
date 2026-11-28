@@ -3,6 +3,18 @@
 -- NOTE: We highly recommend setting up the Lua Language Server (`:LspInstall lua_ls`)
 --       as this provides autocomplete and documentation while editing
 
+-- Copy the remote (e.g. GitHub) URL of the current file/line, or of the selected lines in visual mode,
+-- to the system clipboard instead of opening it in a browser (snacks.gitbrowse).
+local function copy_remote_url()
+  require("snacks").gitbrowse {
+    notify = false,
+    open = function(url)
+      vim.fn.setreg("+", url)
+      vim.notify("Copied " .. url)
+    end,
+  }
+end
+
 ---@type LazySpec
 return {
   "AstroNvim/astrocore",
@@ -13,7 +25,9 @@ return {
       large_buf = { size = 1024 * 256, lines = 10000 }, -- set global limits for large files for disabling features like treesitter
       autopairs = true, -- enable autopairs at start
       cmp = true, -- enable completion at start
-      diagnostics = { virtual_text = true, virtual_lines = false }, -- diagnostic settings on startup
+      -- diagnostic settings on startup. virtual_lines must be true for the
+      -- `recipes.diagnostic-virtual-lines-current-line` recipe (community.lua) to take effect
+      diagnostics = { virtual_text = true, virtual_lines = true },
       highlighturl = true, -- highlight URLs at start
       notifications = true, -- enable notifications at start
     },
@@ -109,10 +123,8 @@ return {
           desc = "Find References with Picker",
         },
         [":Ex"] = { ":e %:h", desc = "Open current dir" },
-        ["<Leader>go"] = {
-          function() vim.notify "todo:: install chosen github copier dependency" end,
-          desc = "Copy remote URL",
-        },
+        ["<Leader>go"] = { copy_remote_url, desc = "Copy remote URL" },
+        ["<Leader>gO"] = { function() require("snacks").gitbrowse() end, desc = "Git browse (open)" },
         ["<Leader>lF"] = {
           -- same as built-in <Leader>uF; AstroLSP reads its own config, not vim.g.autoformat
           function() require("astrolsp.toggles").autoformat() end,
@@ -127,6 +139,9 @@ return {
 
         -- setting a mapping to false will disable it
         -- ["<C-S>"] = false,
+      },
+      x = {
+        ["<Leader>go"] = { copy_remote_url, desc = "Copy remote URL (selected lines)" },
       },
     },
   },

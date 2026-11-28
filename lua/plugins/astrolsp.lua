@@ -45,7 +45,6 @@ return {
     ---@diagnostic disable: missing-fields
     config = {
       -- ["*"] = { capabilities = {} }, -- modify default LSP client settings such as capabilities
-      clangd = { capabilities = { offsetEncoding = "utf-8" } },
       vtsls = { settings = { vtsls = { experimental = { maxInlayHintLength = 30 } } } },
       lua_ls = {
         settings = {

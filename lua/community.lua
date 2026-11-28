@@ -23,5 +23,12 @@ return {
   { import = "astrocommunity.pack.tailwindcss" },
 
   { import = "astrocommunity.pack.lua" },
+
+  -- UI recipes
+  { import = "astrocommunity.recipes.heirline-mode-text-statusline" }, -- NORMAL/INSERT text in statusline
+  { import = "astrocommunity.recipes.heirline-clock-statusline" }, -- clock at the right end of statusline
+  { import = "astrocommunity.recipes.heirline-vscode-winbar" }, -- path › file › symbol breadcrumbs winbar
+  -- full diagnostic message as virtual lines under the cursor line only (virtual text elsewhere)
+  { import = "astrocommunity.recipes.diagnostic-virtual-lines-current-line" },
   -- import/override with your plugins folder
 }

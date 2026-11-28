@@ -20,7 +20,6 @@ return {
   { import = "astrocommunity.pack.python.basedpyright" },
 
   { import = "astrocommunity.pack.html-css" },
-  { import = "astrocommunity.pack.typescript" },
   { import = "astrocommunity.pack.tailwindcss" },
 
   { import = "astrocommunity.pack.lua" },

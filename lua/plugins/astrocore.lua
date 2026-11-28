@@ -101,13 +101,8 @@ return {
         ["<Leader>ch"] = {
           function() require("snacks").picker.command_history() end,
         },
-        ["<Leader>uh"] = {
-          function() require("snacks").picker.undo() end,
-        },
-        -- remove default lsp mappings
-        ["gra"] = false,
-        ["grn"] = false,
-        ["grr"] = false,
+        -- undo picker: use AstroNvim's built-in <Leader>fu (<Leader>uh is AstroLSP's buffer-local inlay hint toggle)
+        -- Neovim's default gr* LSP mappings are removed in lua/polish.lua
         -- add picker lsp reference finder mapping
         ["gr"] = {
           function() require("snacks").picker.lsp_references() end,
@@ -119,12 +114,9 @@ return {
           desc = "Copy remote URL",
         },
         ["<Leader>lF"] = {
-
-          function()
-            vim.g.autoformat = not vim.g.autoformat
-            vim.notify("Autoformat: " .. (vim.g.autoformat and "enabled" or "disabled"))
-          end,
-          desc = "Toggle autoformat",
+          -- same as built-in <Leader>uF; AstroLSP reads its own config, not vim.g.autoformat
+          function() require("astrolsp.toggles").autoformat() end,
+          desc = "Toggle autoformat (global)",
         },
         ["<Leader>C"] = { function() require("astrocore.buffer").close() end, desc = "Close buffer" },
 
@@ -135,9 +127,6 @@ return {
 
         -- setting a mapping to false will disable it
         -- ["<C-S>"] = false,
-      },
-      x = {
-        ["gra"] = false,
       },
     },
   },
